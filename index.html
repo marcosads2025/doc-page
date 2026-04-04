@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sistema de acesso a documentos do Google Drive">
+  <meta name="author" content="José Marcos">
+  <title>Área de Acesso aos Documentos</title>
+  
+  <!-- CSS externo -->
+  <link rel="stylesheet" href="styles.css">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/716/716784.png">
+</head>
+<body>
+  <!-- Cabeçalho principal -->
+  <header>
+    <h1>Área de Acesso aos Documentos</h1>
+    <p>Visualize suas pastas no Google Drive com facilidade</p>
+  </header>
+
+  <!-- Conteúdo principal -->
+  <main>
+    <!-- Seção de configuração -->
+    <section class="config" aria-labelledby="config-title">
+      <h2 id="config-title">Configuração Inicial</h2>
+      <p for="linkDrive">Insira o link da sua pasta do Google Drive:</p>
+      <div class="input-group">
+        <input 
+          type="url" 
+          id="linkDrive" 
+          name="linkDrive"
+          placeholder="https://drive.google.com/drive/folders/..."
+          aria-describedby="link-help"
+          autocomplete="url"
+        >
+        <small id="link-help">Cole o link completo da pasta do Google Drive que deseja acessar</small>
+        <button 
+          type="button" 
+          id="salvarButton"
+          aria-label="Salvar link do Google Drive"
+        >
+          Salvar Link
+        </button>
+      </div>
+    </section>
+
+    <!-- Seção de pastas -->
+    <section class="pastas-section" aria-labelledby="pastas-title">
+      <h2 id="pastas-title" class="visually-hidden">Suas Pastas</h2>
+      <div class="pastas" id="pastas" role="grid" aria-label="Grid de pastas de documentos">
+        <!-- Pastas serão geradas dinamicamente via JavaScript -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé -->
+  <footer>
+    <p>&copy; 2024 Desenvolvido por José Marcos</p>
+    <p>Sistema de gerenciamento de documentos</p>
+  </footer>
+
+  <!-- JavaScript externo -->
+  <script src="script.js"></script>
+  
+  <!-- Estilos adicionais para acessibilidade -->
+  <style>
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    .input-group small {
+      color: #666;
+      font-size: 0.9rem;
+      margin-top: -0.5rem;
+    }
+    
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!-- =============================== -->
+<!--         index.html             -->
+<!-- =============================== -->
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Área de Acesso aos Documentos</title>
+
+  <!-- ======== style.css (SEPARAR AQUI DEPOIS) ======== -->
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #e3f2fd;
+      margin: 0;
+      padding: 0;
+      color: #333;
+    }
+
+    header {
+      background-color: #0d47a1;
+      color: white;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .config {
+      text-align: center;
+      padding: 1.5rem;
+    }
+
+    input {
+      width: 60%;
+      padding: 0.7rem;
+      font-size: 1rem;
+      margin-top: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    button {
+      padding: 0.7rem 1.5rem;
+      font-size: 1rem;
+      background-color: #1976d2;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      margin-left: 0.5rem;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #0d47a1;
+    }
+
+    .pastas {
+      max-width: 1000px;
+      margin: 2rem auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem;
+    }
+
+    .pasta {
+      width: 150px;
+      height: 150px;
+      background-color: #ffffff;
+      border: 2px solid #90caf9;
+      border-radius: 8px;
+      text-align: center;
+      padding-top: 20px;
+      box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.1);
+      transition: transform 0.2s ease;
+    }
+
+    .pasta:hover {
+      transform: scale(1.05);
+      background-color: #bbdefb;
+    }
+
+    .pasta a {
+      text-decoration: none;
+      color: #0d47a1;
+      font-weight: bold;
+      display: block;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Cabeçalho -->
+  <header>
+    <h1>Área de Acesso aos Documentos</h1>
+    <p>Visualize suas pastas no Google Drive com facilidade</p>
+  </header>
+
+  <!-- Área para configurar o link da pasta -->
+  <section class="config">
+    <h2>Configuração Inicial</h2>
+    <input type="text" id="linkDrive" placeholder="https://drive.google.com/drive/folders/1ojgi0x4Ox9eaN26xxqPpHm8AzoiYNwt7?usp=drive_link">
+    <button onclick="salvarLink()">Salvar Link</button>
+  </section>
+
+  <!-- Onde as pastas serão exibidas dinamicamente -->
+  <section class="pastas" id="pastas">
+    <!-- Criadas via JavaScript -->
+  </section>
+
+  <!-- ======== script.js (SEPARAR AQUI DEPOIS) ======== -->
+  <script>
+    /**
+     * Salva o link inserido no campo de texto no localStorage
+     * e chama a função para montar as pastas.
+     */
+    function salvarLink() {
+      const url = document.getElementById("linkDrive").value;
+      if (url) {
+        localStorage.setItem("driveLink", url); // Salva no navegador
+        montarPastas(); // Atualiza as pastas na tela
+      }
+    }
+
+    /**
+     * Gera dinamicamente a interface das pastas com base no link salvo.
+     * Usa o mesmo link para simular subpastas diferentes.
+     */
+    function montarPastas() {
+      const driveLink = localStorage.getItem("driveLink") || "https://drive.google.com/drive/folders/14-oHc7Mb_oKgM_MqacfF9sdJudaj6iy3?usp=sharing";
+      const divPastas = document.getElementById("pastas");
+      divPastas.innerHTML = ""; // Limpa conteúdo anterior
+
+      // Lista de pastas (simuladas)
+      const pastas = [
+        { nome: "Projetos", id: driveLink },
+        { nome: "Contratos", id: driveLink },
+        { nome: "documentos importantes", id: driveLink },
+        { nome: "pdf apostilas ", id: driveLink },
+      ];
+
+      // Cria visualmente cada pasta como um bloco clicável
+      pastas.forEach(pasta => {
+        const div = document.createElement("div");
+        div.className = "pasta";
+        div.innerHTML = `
+          <img src="https://cdn-icons-png.flaticon.com/512/716/716784.png" width="64" height="64" alt="Pasta">
+          <a href="${pasta.id}" target="_blank">${pasta.nome}</a>
+        `;
+        divPastas.appendChild(div);
+      });
+    }
+
+    // Ao carregar a página, monta as pastas automaticamente
+    window.onload = montarPastas;
+
+    
+  </script>
+</body>
+<footer>Desenvolvido por José Marcos </footer>
+</html>
